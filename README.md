@@ -1,116 +1,85 @@
+打牌记帐 (胡了打牌) - 棋牌建房计分小程序
+Card Game Score Tracker
+一款基于 uni-app 开发的微信小程序，专为麻将 / 棋牌娱乐打造，支持好友建房、实时计分、茶水费记账，可对接流量主变现。
+⚠️ 开源声明（必看）
+本项目仅用于个人技术学习与亲友娱乐，开源免费分享，不提供任何售后、部署指导、技术答疑、二次开发服务；
+项目后端基于 ThinkPHP5.1 + MySQL 开发，非云开发，请自行搭建环境；
+严禁用于赌博、违规棋牌等违法场景，一切商用 / 使用风险由使用者自行承担；
+源码无加密，可自由学习、修改，禁止恶意倒卖。
+📱 小程序体验二维码
 
 
-Based on the code map you provided, I can see this is a uni-app project called "dapaijizhang" (打牌记帐 - Card Game Score Tracker). Let me create a comprehensive README for this project.
+扫码即可体验完整功能
+📸 功能截图
+表格
+首页创建房间	房间实时计分	支出 / 茶水费	历史战绩
 
----
 
-# 打牌记帐 (Card Game Score Tracker)
 
-一个基于 uni-app 开发的跨平台小程序应用，用于记录和管理扑克牌游戏的积分分数。
 
-## 功能特点
 
-- **积分记录**：快速记录每局游戏的分数
-- **历史查询**：查看历史游戏记录和统计数据
-- **房间管理**：创建和管理游戏房间
-- **个人中心**：用户个人资料管理
-- **数据分析**：查看游戏成绩趋势
 
-## 技术栈
 
-- **前端框架**：uni-app (Vue.js)
-- **UI 组件库**：uView UI 2.0
-- **状态管理**：Vuex
-- **云开发**：uniCloud
 
-## 项目结构
-
-```
-├── pages/                  # 页面目录
-│   ├── index/             # 首页
-│   ├── history/          # 历史记录页
+✨ 核心功能特点
+房间管理：6 位房号创建 / 加入房间，房主掌控游戏开局、结算，支持二维码 / 微信分享邀请好友
+积分记录：实时记录游戏分数，正负分自动高亮展示，数据全员同步
+特色记账：独家支持 ** 茶水费（老板抽水）** 公共支出记账，玩家分数互转
+历史查询：完整对局记录、得分明细、战绩统计，永久留存可追溯
+流量主变现：原生预留微信流量主广告位，一键开通，被动盈利
+个人中心：用户信息、战绩统计、客服对接，完整小程序生态
+实时同步：5 秒自动刷新房间数据，多人在线状态实时展示
+🛠 技术栈
+前端框架：uni-app (Vue.js) ｜ 专属适配微信小程序
+后端框架：ThinkPHP 5.1
+数据库：MySQL 5.7+
+网络请求：luch-request
+时间工具：dayjs
+📂 项目结构
+plaintext
+├── pages/                  # 主页面目录
+│   ├── index/             # 首页（创建/加入房间）
+│   ├── history/          # 历史战绩/计分记录页
 │   ├── profile/          # 个人中心页
-│   └── room/             # 房间相关页面
-├── components/           # 自定义组件
-├── store/                # Vuex 状态管理
-├── static/               # 静态资源
-├── utils/                # 工具函数
-└── uni_modules/         # uni-app 模块
-    └── uview-ui/         # uView UI 组件库
-```
-
-## 页面说明
-
-| 页面 | 路径 | 说明 |
-|------|------|------|
-| 首页 | `pages/index/index.vue` | 游戏积分记录主界面 |
-| 历史 | `pages/history/history.vue` | 历史战绩查询 |
-| 个人 | `pages/profile/profile.vue` | 个人中心 |
-| 编辑资料 | `pages/profile/edit.vue` | 编辑个人信息 |
-| 房间 | `pages/room/room.vue` | 游戏房间列表 |
-| 房间详情 | `pages/room/detail.vue` | 房间详情 |
-
-## 运行说明
-
-### 环境要求
-
-- Node.js 14.x+
-- HBuilderX (推荐) 或 uni-app CLI
-
-### 安装依赖
-
-```bash
-npm install
-```
-
-### 运行项目
-
-#### HBuilderX 运行
-1. 使用 HBuilderX 打开项目
-2. 选择 运行 → 运行到小程序模拟器 或 运行到浏览器
-
-#### CLI 运行
-```bash
-# 运行到 H5
-npm run dev:%PLATFORM%
-
-# 运行到微信小程序
-npm run dev:mp-weixin
-
-# 运行到支付宝小程序
-npm run dev:mp-alipay
-```
-
-### 发行项目
-
-```bash
-# 发行到 H5
-npm run build:%PLATFORM%
-
-# 发行到微信小程序
-npm run build:mp-weixin
-
-# 发行到支付宝小程序
-npm run build:mp-alipay
-```
-
-## 使用指南
-
-1. **创建房间**：在房间页面创建新的游戏房间
-2. **记录分数**：每局结束后记录各位玩家的得分
-3. **查看历史**：可在历史页面查看过往游戏记录
-4. **个人管理**：在个人中心编辑个人资料
-
-## 依赖包说明
-
-- **uView UI**：uni-app 生态的 UI 组件库，提供丰富的组件支持
-- **luch-request**：HTTP 请求库，用于与后端 API 通信
-- **dayjs**：时间处理库
-
-## 许可证
-
+│   └── room/             # 游戏房间/计分核心页面
+├── components/           # 自定义公共组件
+├── static/               # 静态资源（图片/图标）
+├── utils/                # 工具函数/接口封装
+└── 后端源码/             # ThinkPHP5.1 服务端代码
+📄 页面说明
+表格
+页面名称	路径	功能说明
+首页	pages/index/index.vue	创建房间 / 输入房号加入房间
+房间详情	pages/room/room.vue	玩家管理、实时计分、支出操作
+历史记录	pages/history/history.vue	过往对局、得分明细查询
+个人中心	pages/profile/profile.vue	用户信息、战绩统计、设置
+🚀 运行 & 部署说明
+环境要求
+前端：HBuilderX 编译器
+后端：PHP 7.0+ + MySQL 5.7+
+微信小程序开发账号
+前端运行
+HBuilderX 打开项目，直接运行到微信小程序模拟器
+配置后端接口域名即可使用
+后端部署
+导入 MySQL 数据库文件
+配置 ThinkPHP5.1 数据库连接信息
+上传服务端代码至服务器，绑定域名
+⚠️ 重要提示
+本项目仅提供源码，无任何部署教程、售后支持，适合有开发基础的用户学习使用。
+📌 使用指南
+创建房间：首页生成 6 位房号，分享邀请好友进入
+开始游戏：房主确认后开启对局，实时记录分数
+支出记账：支持玩家加分、茶水费公共记账
+结算房间：对局结束后房主结算，自动生成战绩记录
+流量主开通：小程序后台申请流量主，填充广告 ID 即可变现
+📦 依赖包说明
+luch-request：轻量级 HTTP 请求库，对接后端 API
+dayjs：轻量级时间格式化工具
+uqrcodejs：小程序二维码生成工具
+🎯 适用场景
+亲友麻将、棋牌线下娱乐计分
+个人小程序学习、ThinkPHP+uni-app 实战项目
+流量主广告变现副业研究
+📄 许可证
 MIT License
-
----
-
-适用于需要记录扑克牌游戏积分的用户群体，特别适合经常进行线下扑克游戏的朋友使用。
